@@ -7,14 +7,7 @@
 
 ## Summary
 
-The preliminary PNG dimension parser in `ngx_http_image_size()` reads only the low 16 bits of the width and height fields:
-
-```c
-width = p[18] * 256 + p[19];
-height = p[22] * 256 + p[23];
-```
-
-PNG stores width and height as 32-bit big-endian integers in the IHDR chunk (bytes 16–19 and 20–23 of the file). As a result, any PNG with a width or height of 65536 or larger has its dimensions mis-reported by nginx, even though the image itself is perfectly valid.
+The preliminary PNG dimension parser in `ngx_http_image_size()` reads only the low 16 bits of the width and height fields. PNG stores width and height as 32-bit big-endian integers in the IHDR chunk (bytes 16–19 and 20–23 of the file). As a result, any PNG with a width or height of 65536 or larger has its dimensions mis-reported by nginx, even though the image itself is perfectly valid.
 
 This is observable in two ways:
 
@@ -29,7 +22,7 @@ The impact is deployment-dependent:
 - Large images can bypass the operator expectation that `image_filter resize W H` always resizes images larger than the configured bounds. A 65600×64 image, for example, is parsed as 64×64 and returned byte-identical to the original under `image_filter resize 128 128`.
 - Conversely, when the truncated value exceeds the limit, the image is transformed using the real dimensions, producing surprising output geometries (e.g. 65665×64 parsed as 129×64 is transformed to 128×1).
 
-This is a correctness defect. It is not, by itself, memory corruption, and this report does not claim a vulnerability; whether it has security relevance depends on how a deployment relies on the resize behavior.
+Whether this has security relevance depends on how a deployment relies on the resize behavior.
 
 ## Root cause
 
@@ -39,6 +32,8 @@ In `src/http/modules/ngx_http_image_filter_module.c`, `ngx_http_image_size()` pa
 width = p[18] * 256 + p[19];
 height = p[22] * 256 + p[23];
 ```
+
+These are the only dimension bytes used; bytes 16–17 and 20–21 are never read.
 
 The as-is decision is then taken with those truncated values:
 
