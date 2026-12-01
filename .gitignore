@@ -1,0 +1,10 @@
+# nginx upstream source tree (own git clone, publicly available)
+nginx/
+
+# build outputs, runtime dirs, downloaded sources, traces (large/regenerable)
+build/
+
+# local secrets/env
+.env
+*.pem
+*.key
