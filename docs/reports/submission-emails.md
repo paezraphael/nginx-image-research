@@ -1,11 +1,22 @@
 # Submission texts for nginx upstream
 
-Two separate submissions, matching the two separate reports. Recommended destination: the nginx development mailing list **nginx-devel@nginx.org** (subscription required to post: https://mailman.nginx.org/mailman/listinfo/nginx-devel). If the nginx team considers either item security-relevant, they may redirect to security-alert@nginx.org.
+> **UPDATE (2026-12-01): nginx migrated off the mailing list.** The mailman listinfo pages now redirect to the pipermail archive; nginx development moved to GitHub. The email bodies below are kept for reference. Use instead:
+>
+> - **`github-issue-dimension-bug.md`** — ready-to-paste issue for the dimension parser bug, formatted for the official `bug_report.yml` template. Submit at: https://github.com/nginx/nginx/issues/new?template=bug_report.yml
+> - **`github-discussion-resource-amplification.md`** — ready-to-paste text for the memory amplification hardening discussion. Submit at: https://github.com/nginx/nginx/discussions
+>
+> Per nginx's `SECURITY.md`, suspected **vulnerabilities** must instead be reported privately at https://www.f5.com/services/support/report-a-vulnerability. Note that nginx's availability criteria for security releases require resource exhaustion that is *not* mitigated by existing buffer/timeout/rate-limit configuration and that is highly asymmetric — the upstream should decide whether `image_filter` amplification qualifies; upstream response content is documented as a trusted input in their threat model. The dimension parser bug is a correctness defect, appropriate for a public issue.
+>
+> Pre-submission verification done on 2026-12-01:
+> - the defect is still present in current master (`width = p[18] * 256 + p[19]` in `ngx_http_image_size()`);
+> - no duplicate report exists on the tracker; the closest issue, [#1521](https://github.com/nginx/nginx/issues/1521) (stale heap bytes for truncated responses), is a different defect already fixed by PR #1564.
 
 The full research artifacts, seeds, generators, and measurement scripts are public at:
-`https://github.com/paezraphael/php-security-research/tree/master/nginx-image-research`
+https://github.com/paezraphael/php-security-research/tree/master/nginx-image-research
 
 ---
+
+# Original email texts (reference only — mailing list deprecated)
 
 ## Submission 1 — dimension parser bug
 
