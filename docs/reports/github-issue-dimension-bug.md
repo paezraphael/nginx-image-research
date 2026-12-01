@@ -139,4 +139,4 @@ The PNG specification constrains width/height to the range 1..2^31-1, so the val
 Note on impact framing: this is a correctness defect. Whether it has security relevance depends on how a deployment relies on the resize behavior (e.g. an operator expectation that large images are always downscaled before being served or cached); this report does not claim memory corruption or a vulnerability per se.
 
 A detailed write-up with the complete test matrix is available at:
-https://github.com/paezraphael/php-security-research/blob/master/nginx-image-research/docs/reports/png-dimension-parser-bug.md
+https://github.com/paezraphael/nginx-image-research/blob/master/docs/reports/png-dimension-parser-bug.md

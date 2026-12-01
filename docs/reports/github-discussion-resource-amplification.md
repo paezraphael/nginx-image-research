@@ -76,7 +76,7 @@ A near-maximum grayscale-1 seed (32768×65535, 2,147,450,880 pixels) is only **2
 
 Needs only an nginx build `--with-http_image_filter_module`, a `resize` or `rotate` location, and a uniform grayscale-1 PNG of large dimensions (e.g. 16384×32768, ~65 KiB compressed, inducing ~1 GiB peak RSS in a single resize request). Test image generators, seeds, measurement scripts, and the full analysis are public at:
 
-https://github.com/paezraphael/php-security-research/tree/master/nginx-image-research
+https://github.com/paezraphael/nginx-image-research
 
 The detailed discussion document is at:
-https://github.com/paezraphael/php-security-research/blob/master/nginx-image-research/docs/reports/image-filter-resource-amplification.md
+https://github.com/paezraphael/nginx-image-research/blob/master/docs/reports/image-filter-resource-amplification.md

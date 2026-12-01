@@ -12,7 +12,7 @@
 > - no duplicate report exists on the tracker; the closest issue, [#1521](https://github.com/nginx/nginx/issues/1521) (stale heap bytes for truncated responses), is a different defect already fixed by PR #1564.
 
 The full research artifacts, seeds, generators, and measurement scripts are public at:
-https://github.com/paezraphael/php-security-research/tree/master/nginx-image-research
+https://github.com/paezraphael/nginx-image-research
 
 ---
 
@@ -80,7 +80,7 @@ in ngx_uint_t on both 32-bit and 64-bit platforms.
 A full report with reproduction steps, a self-contained Python generator for
 the test images, and the complete result table is available at:
 
-    https://github.com/paezraphael/php-security-research/blob/master/nginx-image-research/docs/reports/png-dimension-parser-bug.md
+    https://github.com/paezraphael/nginx-image-research/blob/master/docs/reports/png-dimension-parser-bug.md
 
 Test images and the generator script are in the same repository.
 
@@ -162,7 +162,7 @@ Possible hardening directions for discussion:
 A detailed discussion document with full measurement tables, the arithmetic
 bounds analysis, and reproduction notes is at:
 
-    https://github.com/paezraphael/php-security-research/blob/master/nginx-image-research/docs/reports/image-filter-resource-amplification.md
+    https://github.com/paezraphael/nginx-image-research/blob/master/docs/reports/image-filter-resource-amplification.md
 
 Test image generators, seeds, and measurement scripts are in the same
 repository. Reproduction needs only an nginx build with
